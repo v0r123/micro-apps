@@ -1,0 +1,46 @@
+{
+  "title": "Settings",
+  "profile": "Profile",
+  "preferences": "Preferences",
+  "security": "Security",
+  "notifications": "Notifications",
+
+  "profile_section": {
+    "title": "Profile Settings",
+    "personalInfo": "Personal Information",
+    "changePassword": "Change Password",
+    "deleteAccount": "Delete Account",
+    
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "avatar": "Profile Picture",
+      "bio": "Bio"
+    }
+  },
+
+  "preferences_section": {
+    "title": "Preferences",
+    "language": "Language",
+    "theme": "Theme",
+    "timezone": "Timezone",
+    "dateFormat": "Date Format",
+    
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "auto": "Auto"
+    }
+  },
+
+  "security_section": {
+    "title": "Security Settings",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "twoFactor": "Two-Factor Authentication",
+    "sessions": "Active Sessions"
+  }
+}

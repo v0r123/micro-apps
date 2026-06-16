@@ -224,35 +224,36 @@ graph TB
 
 ```
 /
-├── shell/                      # Host / Shell MFE (Module Federation host)
-│   ├── src/
-│   └── webpack.config.ts
+├── microfrontends/
+│   ├── shell/                      # Host / Shell MFE (Module Federation host)
+│   │   ├── src/
+│   │   └── webpack.config.ts
+│   │
+│   └── mfe/
+│       ├── dashboard/              # Dashboard Microfrontend (remote)
+│       ├── auth/                   # Auth Microfrontend (remote)
+│       └── ...                     # Add more MFEs here
 │
-├── mfe/
-│   ├── dashboard/              # Dashboard Microfrontend (remote)
-│   ├── auth/                   # Auth Microfrontend (remote)
-│   └── ...                     # Add more MFEs here
-│
-├── services/
-│   ├── api-gateway/            # API Gateway / BFF
-│   ├── user-service/           # User management microservice
-│   ├── notification-service/   # Notification microservice
-│   └── ...                     # Add more services here
+├── microservices/
+│   ├── api-gateway/                # API Gateway / BFF
+│   ├── user-service/               # User management microservice
+│   ├── notification-service/       # Notification microservice
+│   └── ...                         # Add more services here
 │
 ├── messaging/
-│   ├── rabbitmq/               # RabbitMQ consumers, producers, configs
-│   └── kafka/                  # Kafka consumers, producers, topics
+│   ├── rabbitmq/                   # RabbitMQ consumers, producers, configs
+│   └── kafka/                      # Kafka consumers, producers, topics
 │
 ├── infra/
-│   ├── docker-compose.yml      # Full local stack
-│   ├── docker-compose.dev.yml  # Dev overrides
-│   └── nginx/                  # Nginx config for MFE routing
+│   ├── docker-compose.yml          # Full local stack
+│   ├── docker-compose.dev.yml      # Dev overrides
+│   └── nginx/                      # Nginx config for MFE routing
 │
 ├── shared/
-│   ├── types/                  # Shared TypeScript types
-│   └── utils/                  # Shared utilities
+│   ├── types/                      # Shared TypeScript types
+│   └── utils/                      # Shared utilities
 │
-└── docs/                       # Architecture decision records (ADRs)
+└── docs/                           # Architecture decision records (ADRs)
 ```
 
 ---
@@ -268,8 +269,8 @@ graph TB
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/v0r123/micro-apps.git
+cd micro-apps
 ```
 
 ### 2. Install dependencies
@@ -489,6 +490,204 @@ KAFKA_CLIENT_ID=user-service
 JWT_SECRET=your-secret-here
 JWT_EXPIRES_IN=7d
 ```
+
+---
+
+## Extending the Project
+
+### Adding a new Microfrontend
+
+1. Create a folder under `microfrontends/mfe/your-feature/`
+2. Add `package.json` with a unique `name` field
+3. Configure `webpack.config.js` to expose the entry module:
+
+```ts
+new ModuleFederationPlugin({
+  name: 'mfYourFeature',
+  filename: 'remoteEntry.js',
+  exposes: {
+    './Module': './src/index.tsx',
+  },
+  shared: {
+    react: { singleton: true, requiredVersion: '^18.2.0', eager: true },
+    'react-dom': { singleton: true, requiredVersion: '^18.2.0', eager: true },
+  },
+})
+```
+
+4. Register the remote in the Shell's webpack config and dynamic loader
+5. Implement the `MicrofrontendLifecycle` interface in `src/index.tsx`:
+
+```ts
+import { MicrofrontendLifecycle } from '@mdm/types';
+
+const lifecycle: MicrofrontendLifecycle = {
+  async bootstrap(api) { ... },
+  async mount(container, props) { ... },
+  async unmount(container) { ... },
+};
+
+export default lifecycle;
+```
+
+---
+
+### Enabling i18n in a Microfrontend
+
+**Step 1.** Add `i18next` and `react-i18next` as singletons in the MFE's `webpack.config.js`:
+
+```js
+shared: {
+  'i18next': {
+    singleton: true,
+    requiredVersion: '^25.7.3',
+  },
+  'react-i18next': {
+    singleton: true,
+    requiredVersion: '^16.5.1',
+  },
+}
+```
+
+This ensures the MFE uses the same i18n instance as the Shell instead of creating its own.
+
+**Step 2.** Use `createMfeI18n` from `@mdm/i18n-core` to register translations into the Shell's i18n instance:
+
+```ts
+// mfe/your-feature/src/shared/i18n/index.ts
+import { createMfeI18n } from '@mdm/i18n-core';
+import en from './locales/en/your-feature.json';
+import ru from './locales/ru/your-feature.json';
+import de from './locales/de/your-feature.json';
+
+export const initializeYourFeatureI18n = createMfeI18n({
+  mfeName: 'YourFeature',
+  namespace: 'your-feature',
+  translations: { en, ru, de },
+});
+```
+
+Call it in `bootstrap`:
+
+```ts
+async bootstrap(api) {
+  initializeYourFeatureI18n();
+},
+```
+
+---
+
+### Enabling i18n type hints in a Microfrontend
+
+Type hints for `t('namespace:key')` require two steps.
+
+**Step 1.** Add the translation interface to `packages/i18n-types/src/your-feature.ts`:
+
+```ts
+export interface YourFeatureTranslations {
+  title: string;
+  description: string;
+  // ... all keys from your JSON
+}
+```
+
+**Step 2.** Register it in `packages/i18n-types/src/augmentation.d.ts`:
+
+```ts
+import type { YourFeatureTranslations } from './your-feature';
+
+declare module 'i18next' {
+  interface CustomTypeOptions {
+    resources: {
+      // existing namespaces...
+      'your-feature': YourFeatureTranslations;
+    };
+  }
+}
+```
+
+**Step 3.** Add the augmentation file to the MFE's `tsconfig.json`:
+
+```jsonc
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@mdm/i18n-types": ["../../packages/i18n-types/src"]
+    }
+  },
+  "include": [
+    "src",
+    "../../packages/i18n-types/src/augmentation.d.ts"
+  ]
+}
+```
+
+---
+
+### Sharing Shell functionality with Microfrontends
+
+The Shell exposes shared functionality via `window.__SHELL_*__` globals. To add new shared functionality:
+
+**Step 1.** Define the interface in `packages/types/src/`:
+
+```ts
+// packages/types/src/your-feature.ts
+export interface IYourManager {
+  doSomething(): void;
+  getValue(): string;
+}
+```
+
+Export it from `packages/types/src/index.ts`:
+
+```ts
+export * from './your-feature';
+```
+
+**Step 2.** Register the implementation in Shell (conventionally in `shell/src/core/`):
+
+```ts
+// shell/src/bootstrap.tsx
+import { YourManager } from './core/your-feature/YourManager';
+(window as any).__YOUR_MANAGER__ = YourManager;
+```
+
+**Step 3.** Consume it in any MFE with full type safety:
+
+```ts
+import type { IYourManager } from '@mdm/types';
+
+const getYourManager = (): IYourManager => (window as any).__YOUR_MANAGER__;
+```
+
+---
+
+### Adding route-aware Microfrontends
+
+If your MFE needs to handle multiple routes, implement `getRoutes` in `src/index.tsx`. See `mfe/mf-settings` for a full example:
+
+```ts
+import { SettingsPage } from './pages/settings';
+import { ProfilePage } from './pages/profile/ProfilePage';
+import { SecretProfilePage } from './pages/profile/SecretProfilePage';
+
+const lifecycle: MicrofrontendLifecycle = {
+  async bootstrap(api) { ... },
+  async mount(container, props) { ... },
+  async unmount(container) { ... },
+
+  getRoutes() {
+    return [
+      { path: '/',        component: SettingsPage },
+      { path: '/profile', component: ProfilePage  },
+      { path: '/profile/secret', component: SecretProfilePage  },
+    ];
+  },
+};
+```
+
+The Shell's dynamic loader picks up these routes automatically and registers them in React Router.
 
 ---
 

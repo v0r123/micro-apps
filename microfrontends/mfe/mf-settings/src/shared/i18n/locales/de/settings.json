@@ -1,0 +1,46 @@
+{
+  "title": "Einstellungen",
+  "profile": "Profil",
+  "preferences": "Präferenzen",
+  "security": "Sicherheit",
+  "notifications": "Benachrichtigungen",
+
+  "profile_section": {
+    "title": "Profileinstellungen",
+    "personalInfo": "Persönliche Informationen",
+    "changePassword": "Passwort ändern",
+    "deleteAccount": "Konto löschen",
+    
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail-Adresse",
+      "phone": "Telefonnummer",
+      "avatar": "Profilbild",
+      "bio": "Biografie"
+    }
+  },
+
+  "preferences_section": {
+    "title": "Präferenzen",
+    "language": "Sprache",
+    "theme": "Design",
+    "timezone": "Zeitzone",
+    "dateFormat": "Datumsformat",
+    
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "auto": "Auto"
+    }
+  },
+
+  "security_section": {
+    "title": "Sicherheitseinstellungen",
+    "currentPassword": "Aktuelles Passwort",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "twoFactor": "Zwei-Faktor-Authentifizierung",
+    "sessions": "Aktive Sitzungen"
+  }
+}

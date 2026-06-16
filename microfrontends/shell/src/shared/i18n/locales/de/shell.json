@@ -1,0 +1,72 @@
+{
+  "common": {
+    "loading": "Wird geladen...",
+    "error": "Fehler",
+    "success": "Erfolgreich",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "create": "Erstellen",
+    "search": "Suchen",
+    "filter": "Filter",
+    "actions": "Aktionen",
+    "confirm": "Bestätigen",
+    "close": "Schließen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Vorherige",
+    "submit": "Absenden",
+    "reset": "Zurücksetzen"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "users": "Benutzer",
+    "products": "Produkte",
+    "plugins": "Plugins",
+    "settings": "Einstellungen",
+    "profile": "Profil",
+    "logout": "Abmelden"
+  },
+  "auth": {
+    "login": "Anmelden",
+    "logout": "Abmelden",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "rememberMe": "Angemeldet bleiben",
+    "forgotPassword": "Passwort vergessen?",
+    "welcomeBack": "Willkommen zurück",
+    "loginError": "Ungültige Anmeldedaten"
+  },
+  "notifications": {
+    "success": "Erfolgreich",
+    "error": "Fehler",
+    "warning": "Warnung",
+    "info": "Info",
+    "saveSuccess": "Erfolgreich gespeichert",
+    "deleteSuccess": "Erfolgreich gelöscht",
+    "updateSuccess": "Erfolgreich aktualisiert",
+    "genericError": "Etwas ist schief gelaufen"
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich",
+    "invalidEmail": "Ungültige E-Mail-Adresse",
+    "minLength": "Mindestlänge beträgt {{min}} Zeichen",
+    "maxLength": "Maximallänge beträgt {{max}} Zeichen",
+    "passwordMismatch": "Passwörter stimmen nicht überein"
+  },
+  "language": {
+    "select": "Sprache auswählen",
+    "english": "Englisch",
+    "russian": "Russisch",
+    "german": "Deutsch"
+  },
+  "header": {
+    "title": "MDM-Plattform",
+    "userMenu": "Benutzermenü"
+  },
+  "footer": {
+    "copyright": "© 2026 MDM-Plattform",
+    "version": "Version {{version}}"
+  }
+}

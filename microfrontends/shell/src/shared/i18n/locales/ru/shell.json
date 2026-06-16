@@ -1,0 +1,73 @@
+{
+  "common": {
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "success": "Успешно",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "create": "Создать",
+    "search": "Поиск",
+    "filter": "Фильтр",
+    "actions": "Действия",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "back": "Назад",
+    "next": "Далее",
+    "previous": "Предыдущий",
+    "submit": "Отправить",
+    "reset": "Сбросить"
+  },
+  "navigation": {
+    "home": "Главная",
+    "users": "Пользователи",
+    "products": "Продукты",
+    "plugins": "Плагины",
+    "settings": "Настройки",
+    "profile": "Профиль",
+    "logout": "Выход",
+    "notFound": "Не найдено"
+  },
+  "auth": {
+    "login": "Вход",
+    "logout": "Выход",
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "rememberMe": "Запомнить меня",
+    "forgotPassword": "Забыли пароль?",
+    "welcomeBack": "С возвращением",
+    "loginError": "Неверные учетные данные"
+  },
+  "notifications": {
+    "success": "Успешно",
+    "error": "Ошибка",
+    "warning": "Предупреждение",
+    "info": "Информация",
+    "saveSuccess": "Успешно сохранено",
+    "deleteSuccess": "Успешно удалено",
+    "updateSuccess": "Успешно обновлено",
+    "genericError": "Что-то пошло не так"
+  },
+  "validation": {
+    "required": "Это поле обязательно",
+    "invalidEmail": "Неверный email адрес",
+    "minLength": "Минимальная длина {{min}} символов",
+    "maxLength": "Максимальная длина {{max}} символов",
+    "passwordMismatch": "Пароли не совпадают"
+  },
+  "language": {
+    "select": "Выберите язык",
+    "english": "Английский",
+    "russian": "Русский",
+    "german": "Немецкий"
+  },
+  "header": {
+    "title": "MDM Платформа",
+    "userMenu": "Меню пользователя"
+  },
+  "footer": {
+    "copyright": "© 2026 MDM Платформа",
+    "version": "Версия {{version}}"
+  }
+}

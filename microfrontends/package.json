@@ -1,0 +1,45 @@
+{
+  "name": "microfrontends",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "shell",
+    "mfe/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:shell": "npm run dev --workspace=shell",
+    "dev:mf-users": "npm run dev --workspace=mfe/mf-users",
+    "dev:mf-products": "npm run dev --workspace=mfe/mf-products",
+    "dev:mf-settings": "npm run dev --workspace=mfe/mf-settings",
+    "dev:mfs": "concurrently -n shell,users,products,settings -c blue,green,yellow,magenta \"npm run dev:shell\" \"npm run dev:mf-users\" \"npm run dev:mf-products\" \"npm run dev:mf-settings\"",
+    "build:shell": "npm run build --workspace=shell",
+    "build:mf-users": "npm run build --workspace=mfe/mf-users",
+    "build:mf-products": "npm run build --workspace=mfe/mf-products",
+    "build:all": "npm run build:shell && npm run build:mf-users && npm run build:mf-products && npm run build:mf-settings",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.5.1",
+    "@types/node": "^25.0.2",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "concurrently": "^9.2.1",
+    "html-webpack-plugin": "^5.6.5",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

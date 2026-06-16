@@ -1,0 +1,37 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": "./src",
+    "paths": {
+      "@mdm/types": [
+        "../packages/types/src"
+      ],
+      "app/*": [
+        "app/*"
+      ],
+      "processes/*": [
+        "processes/*"
+      ],
+      "pages/*": [
+        "pages/*"
+      ],
+      "widgets/*": [
+        "widgets/*"
+      ],
+      "features/*": [
+        "features/*"
+      ],
+      "entities/*": [
+        "entities/*"
+      ],
+      "shared/*": [
+        "shared/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "types"
+  ]
+}

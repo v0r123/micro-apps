@@ -1,0 +1,46 @@
+{
+  "title": "Настройки",
+  "profile": "Профиль",
+  "preferences": "Предпочтения",
+  "security": "Безопасность",
+  "notifications": "Уведомления",
+
+  "profile_section": {
+    "title": "Настройки профиля",
+    "personalInfo": "Личная информация",
+    "changePassword": "Сменить пароль",
+    "deleteAccount": "Удалить аккаунт",
+    
+    "fields": {
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "email": "Email адрес",
+      "phone": "Номер телефона",
+      "avatar": "Фото профиля",
+      "bio": "О себе"
+    }
+  },
+
+  "preferences_section": {
+    "title": "Предпочтения",
+    "language": "Язык",
+    "theme": "Тема",
+    "timezone": "Часовой пояс",
+    "dateFormat": "Формат даты",
+    
+    "themes": {
+      "light": "Светлая",
+      "dark": "Темная",
+      "auto": "Авто"
+    }
+  },
+
+  "security_section": {
+    "title": "Настройки безопасности",
+    "currentPassword": "Текущий пароль",
+    "newPassword": "Новый пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "twoFactor": "Двухфакторная аутентификация",
+    "sessions": "Активные сессии"
+  }
+}
