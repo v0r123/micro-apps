@@ -2,3 +2,4 @@ node_modules/
 dist/
 .mf/
 package-lock.json
+**/package-lock.json
