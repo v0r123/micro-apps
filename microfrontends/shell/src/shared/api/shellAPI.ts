@@ -1,6 +1,6 @@
-import { ShellAPI } from '@mdm/types';
-import { PermissionResolver } from '../../core/permissions/PermissionResolver';
-import { useGlobalStore } from '../../core/state/store';
+import { ShellAPI } from '@mfe/types';
+import { PermissionResolver } from '@core/permissions/PermissionResolver';
+import { useGlobalStore } from '@core/state/store';
 import toast from 'react-hot-toast';
 
 export let permissionResolver: PermissionResolver;

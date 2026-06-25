@@ -1,4 +1,4 @@
-import { createMfeI18n } from '@mdm/i18n-core';
+import { createMfeI18n } from '@mfe/i18n-core';
 
 export const initializeSettingsI18n = createMfeI18n({
   mfeName: 'mfUsers',

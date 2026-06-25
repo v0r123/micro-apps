@@ -1,4 +1,4 @@
-import { Theme } from "@mdm/types";
+import { Theme } from "@mfe/types";
 
 const defaultTheme: Theme = {
   id: 'default',

@@ -1,4 +1,4 @@
-import { useGlobalStore } from "core/state/store";
+import { useGlobalStore } from "@core/state/store";
 
 export async function initializeApp(): Promise<void> {
   console.log('[Shell] Initializing application...');

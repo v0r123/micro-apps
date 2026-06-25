@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { ShellAPI } from '@mdm/types';
+import { ShellAPI } from '@mfe/types';
 import { SettingsPage } from '../pages/settings';
 
 interface Props {

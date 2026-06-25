@@ -2,36 +2,46 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "baseUrl": "./src",
     "paths": {
-      "@mdm/types": [
-        "../packages/types/src"
+      "@/*": [
+        "./src/*"
       ],
-      "app/*": [
-        "app/*"
+      "@mfe/types": [
+        "../../packages/types/src"
       ],
-      "processes/*": [
-        "processes/*"
+      "@mfe/i18n-types": [
+        "../../packages/i18n-types/src"
       ],
-      "pages/*": [
-        "pages/*"
+      "@mfe/i18n-core": [
+        "../../packages/i18n-core/src"
       ],
-      "widgets/*": [
-        "widgets/*"
+      "@app/*": [
+        "./src/app/*"
       ],
-      "features/*": [
-        "features/*"
+      "@core/*": [
+        "./src/core/*"
       ],
-      "entities/*": [
-        "entities/*"
+      "@processes/*": [
+        "./src/processes/*"
       ],
-      "shared/*": [
-        "shared/*"
+      "@pages/*": [
+        "./src/pages/*"
+      ],
+      "@widgets/*": [
+        "./src/widgets/*"
+      ],
+      "@features/*": [
+        "./src/features/*"
+      ],
+      "@entities/*": [
+        "./src/entities/*"
+      ],
+      "@shared/*": [
+        "./src/shared/*"
       ]
     }
   },
   "include": [
-    "src/**/*",
-    "types"
+    "src"
   ]
 }

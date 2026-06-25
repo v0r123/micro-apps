@@ -2,15 +2,17 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "baseUrl": "./src",
     "paths": {
-      "@mdm/types": [
+      "@/*": [
+        "./src/*"
+      ],
+      "@mfe/types": [
         "../../packages/types/src"
       ],
-      "@mdm/i18n-types": [
+      "@mfe/i18n-types": [
         "../../packages/i18n-types/src"
       ],
-      "@mdm/i18n-core": [
+      "@mfe/i18n-core": [
         "../../packages/i18n-core/src"
       ]
     }
@@ -18,5 +20,16 @@
   "include": [
     "src",
     "../../packages/i18n-types/src/augmentation.d.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/types"
+    },
+    {
+      "path": "../../packages/i18n-types"
+    },
+    {
+      "path": "../../packages/i18n-core"
+    }
   ]
 }

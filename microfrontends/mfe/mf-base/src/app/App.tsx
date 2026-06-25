@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShellAPI } from '@mdm/types';
+import { ShellAPI } from '@mfe/types';
 import { useTranslation } from 'react-i18next';
 
 interface Props {

@@ -42,9 +42,9 @@ module.exports = (env, argv) => {
     resolve: {
       extensions: ['.ts', '.tsx', '.js', '.jsx'],
       alias: {
-        '@mdm/types': path.resolve(__dirname, '../../packages/types/src'),
-        '@mdm/i18n-types': path.resolve(__dirname, '../../packages/i18n-types/src'),
-        '@mdm/i18n-core': path.resolve(__dirname, '../../packages/i18n-core/src'),
+        '@mfe/types': path.resolve(__dirname, '../../packages/types/src'),
+        '@mfe/i18n-types': path.resolve(__dirname, '../../packages/i18n-types/src'),
+        '@mfe/i18n-core': path.resolve(__dirname, '../../packages/i18n-core/src'),
       },
     },
     module: {

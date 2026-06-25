@@ -1,9 +1,9 @@
 
 import React from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { MicrofrontendContainer } from '../../features/microfrontend-loader';
-import { HomePage } from 'pages/home';
-import { NotFoundPage } from 'pages/not-found';
+import { MicrofrontendContainer } from '@features/microfrontend-loader';
+import { HomePage } from '@pages/home';
+import { NotFoundPage } from '@pages/not-found';
 
 export const AppRoutes: React.FC = () => {
 

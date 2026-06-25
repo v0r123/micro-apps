@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Theme, IThemeManager, ThemeColors } from '@mdm/types';
+import type { Theme, IThemeManager, ThemeColors } from '@mfe/types';
 
 const AVAILABLE_LANGUAGES = ['en', 'ru', 'de'] as const;
 type AvailableLanguage = typeof AVAILABLE_LANGUAGES[number];

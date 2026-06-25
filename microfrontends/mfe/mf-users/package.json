@@ -6,8 +6,8 @@
     "build": "webpack --mode production"
   },
   "dependencies": {
-    "@mdm/i18n-types": "*",
-    "@mdm/types": "*",
+    "@mfe/i18n-types": "*",
+    "@mfe/types": "*",
     "i18next": "^25.7.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

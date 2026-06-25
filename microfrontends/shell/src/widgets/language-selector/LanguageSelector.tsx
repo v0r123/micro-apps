@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AVAILABLE_LANGUAGES, LANGUAGE_NAMES, changeLanguage, AvailableLanguage } from '../../shared/i18n/config';
+import { AVAILABLE_LANGUAGES, LANGUAGE_NAMES, changeLanguage, AvailableLanguage } from '@shared/i18n/config';
 
 export const LanguageSelector: React.FC = () => {
   const { t, i18n } = useTranslation('shell');

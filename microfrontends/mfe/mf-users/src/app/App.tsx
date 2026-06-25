@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShellAPI } from '@mdm/types';
+import { ShellAPI } from '@mfe/types';
 import { UsersList } from '../features/users-list/UsersList';
 
 interface Props {

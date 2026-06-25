@@ -1,6 +1,6 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { useMicrofrontendRegistry } from '../../app/providers/MicrofrontendRegistryProvider/MicrofrontendRegistryProvider';
+import { useMicrofrontendRegistry } from '@app/providers/MicrofrontendRegistryProvider/MicrofrontendRegistryProvider';
 
 interface Props {
     mfName: string;

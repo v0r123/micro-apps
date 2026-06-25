@@ -1,4 +1,4 @@
-import { Permission, PermissionPreset, Restriction } from '@mdm/types';
+import { Permission, PermissionPreset, Restriction } from '@mfe/types';
 
 export class PermissionResolver {
   private rolePresets: PermissionPreset[];

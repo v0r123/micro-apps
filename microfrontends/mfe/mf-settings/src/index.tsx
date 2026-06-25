@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
-import { MicrofrontendLifecycle, ShellAPI } from '@mdm/types';
+import { MicrofrontendLifecycle, ShellAPI } from '@mfe/types';
 import App from './app/App';
 import { SettingsPage } from './pages/settings';
 import { ProfilePage } from './pages/profile/ProfilePage';

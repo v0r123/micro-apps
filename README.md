@@ -157,7 +157,7 @@ graph LR
     P2["Order Service\nProducer"] --> EX
 
     EX -- "user.*" --> Q1[["queue\nnotification.user"]]
-    EX -- "order.created" --> Q2[["queue\nnotification.order"]]
+    EX -- "orders.created" --> Q2[["queue\nnotification.orders"]]
     EX -- "#" --> Q3[["queue\naudit.all"]]
 
     Q1 --> C1["Notification\nService"]
@@ -417,8 +417,8 @@ Used for **event streaming**, **audit logs**, and **high-throughput pipelines**.
 import { kafkaProducer } from '@messaging/kafka/producer';
 
 await kafkaProducer.send({
-  topic: 'order.events',
-  messages: [{ key: 'order-1', value: JSON.stringify({ status: 'confirmed' }) }],
+  topic: 'orders.events',
+  messages: [{ key: 'orders-1', value: JSON.stringify({ status: 'confirmed' }) }],
 });
 ```
 
@@ -427,7 +427,7 @@ await kafkaProducer.send({
 ```ts
 import { kafkaConsumer } from '@messaging/kafka/consumer';
 
-await kafkaConsumer.subscribe({ topic: 'order.events', fromBeginning: false });
+await kafkaConsumer.subscribe({ topic: 'orders.events', fromBeginning: false });
 await kafkaConsumer.run({
   eachMessage: async ({ message }) => {
     const event = JSON.parse(message.value!.toString());
@@ -519,7 +519,7 @@ new ModuleFederationPlugin({
 5. Implement the `MicrofrontendLifecycle` interface in `src/index.tsx`:
 
 ```ts
-import { MicrofrontendLifecycle } from '@mdm/types';
+import { MicrofrontendLifecycle } from '@mfe/types';
 
 const lifecycle: MicrofrontendLifecycle = {
   async bootstrap(api) { ... },
@@ -551,11 +551,11 @@ shared: {
 
 This ensures the MFE uses the same i18n instance as the Shell instead of creating its own.
 
-**Step 2.** Use `createMfeI18n` from `@mdm/i18n-core` to register translations into the Shell's i18n instance:
+**Step 2.** Use `createMfeI18n` from `@mfe/i18n-core` to register translations into the Shell's i18n instance:
 
 ```ts
 // mfe/your-feature/src/shared/i18n/index.ts
-import { createMfeI18n } from '@mdm/i18n-core';
+import { createMfeI18n } from '@mfe/i18n-core';
 import en from './locales/en/your-feature.json';
 import ru from './locales/ru/your-feature.json';
 import de from './locales/de/your-feature.json';
@@ -613,7 +613,7 @@ declare module 'i18next' {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@mdm/i18n-types": ["../../packages/i18n-types/src"]
+      "@mfe/i18n-types": ["../../packages/i18n-types/src"]
     }
   },
   "include": [
@@ -656,7 +656,7 @@ import { YourManager } from './core/your-feature/YourManager';
 **Step 3.** Consume it in any MFE with full type safety:
 
 ```ts
-import type { IYourManager } from '@mdm/types';
+import type { IYourManager } from '@mfe/types';
 
 const getYourManager = (): IYourManager => (window as any).__YOUR_MANAGER__;
 ```

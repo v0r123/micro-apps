@@ -5,7 +5,7 @@ import {
   OrganizationState, 
   PermissionsState, 
   FeatureFlagsState 
-} from '@mdm/types';
+} from '@mfe/types';
 
 interface GlobalState {
   _version: string;

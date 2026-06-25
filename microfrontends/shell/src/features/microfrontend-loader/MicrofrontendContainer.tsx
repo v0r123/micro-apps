@@ -1,7 +1,7 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
-import { useShellAPI } from '../../app/providers/ShellAPIProvider';
-import { useMicrofrontendRegistry } from '../../app/providers/MicrofrontendRegistryProvider/MicrofrontendRegistryProvider';
-import { MicrofrontendRoutes } from 'features/microfrontend-loader/MicrofrontendRoutes';
+import { useShellAPI } from '@app/providers/ShellAPIProvider';
+import { useMicrofrontendRegistry } from '@app/providers/MicrofrontendRegistryProvider/MicrofrontendRegistryProvider';
+import { MicrofrontendRoutes } from '@features/microfrontend-loader/MicrofrontendRoutes';
 
 interface Props {
   name: string;

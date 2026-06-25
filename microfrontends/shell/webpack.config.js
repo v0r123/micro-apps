@@ -50,7 +50,7 @@ module.exports = (env, argv) => {
     resolve: {
       extensions: ['.ts', '.tsx', '.js', '.jsx'],
       alias: {
-        '@mdm/types': path.resolve(__dirname, '../packages/types/src'),
+        '@mfe/types': path.resolve(__dirname, '../packages/types/src'),
         app: path.resolve(__dirname, 'src/app'),
         processes: path.resolve(__dirname, 'src/processes'),
         pages: path.resolve(__dirname, 'src/pages'),

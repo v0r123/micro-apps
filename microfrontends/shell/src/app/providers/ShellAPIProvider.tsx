@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
-import { ShellAPI } from '@mdm/types';
-import { createShellAPI, initializeShellAPI, permissionResolver } from '../../shared/api/shellAPI';
-import { useGlobalStore } from '../../core/state/store';
-import { PermissionResolver } from '../../core/permissions/PermissionResolver';
+import { ShellAPI } from '@mfe/types';
+import { createShellAPI, initializeShellAPI, permissionResolver } from '@shared/api/shellAPI';
+import { useGlobalStore } from '@core/state/store';
+import { PermissionResolver } from '@core/permissions/PermissionResolver';
 
 const ShellAPIContext = createContext<ShellAPI | null>(null);
 

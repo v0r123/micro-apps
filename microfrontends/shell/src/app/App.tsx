@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Link } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ShellAPIProvider, MicrofrontendRegistryProvider } from './providers';
-import { AppRoutes } from 'app/routing';
+import { AppRoutes } from '@app/routing';
 import { useTranslation } from 'react-i18next';
 
 const App: React.FC = () => {

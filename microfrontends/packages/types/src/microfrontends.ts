@@ -1,3 +1,4 @@
+import React from 'react';
 import { ShellAPI } from './shell';
 
 export interface MicrofrontendDefinition {

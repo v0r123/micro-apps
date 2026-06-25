@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { MicrofrontendLifecycle, ShellAPI } from '@mdm/types';
+import { MicrofrontendLifecycle, ShellAPI } from '@mfe/types';
 import App from './app/App';
 
 let shellAPI: ShellAPI;

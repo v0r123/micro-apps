@@ -1,4 +1,4 @@
-import { MicrofrontendLifecycle, MicrofrontendRoute, ShellAPI } from '@mdm/types';
+import { MicrofrontendLifecycle, MicrofrontendRoute, ShellAPI } from '@mfe/types';
 import { DynamicMicrofrontendLoader } from './DynamicMicrofrontendLoader';
 
 export class MicrofrontendRegistry {

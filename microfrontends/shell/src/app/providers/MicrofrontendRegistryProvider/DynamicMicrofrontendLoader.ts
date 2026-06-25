@@ -1,5 +1,5 @@
 import { init, loadRemote } from '@module-federation/runtime';
-import { MicrofrontendLifecycle, ShellAPI, MicrofrontendRoute } from '@mdm/types';
+import { MicrofrontendLifecycle, ShellAPI, MicrofrontendRoute } from '@mfe/types';
 
 interface RemoteConfig {
   name: string;
@@ -7,7 +7,9 @@ interface RemoteConfig {
   exposedModule: string[];
 }
 
-export const MF_HOST = 'http://localhost';
+export const MF_HOST = process.env.NODE_ENV === 'production'
+  ? 'https://your-domain.com'
+  : 'http://localhost';
 
 export const microfrontends = {
   mfUsers: {
@@ -20,20 +22,6 @@ export const microfrontends = {
     entry: `${MF_HOST}:3002/remoteEntry.js`,
     exposedModule: ['/Module'],
   },
-  // mfPluginSystem: {
-  //   name: 'mfPluginSystem',
-  //   entry: `${MF_HOST}:3003/remoteEntry.js`,
-  //   exposedModule: [
-  //     '/Module',
-  //     '/PluginManager',
-  //     '/PluginLoader',
-  //     '/PluginCache',
-  //     '/PluginConfigManager',
-  //     '/CapabilityBroker',
-  //     '/SocketManager',
-  //     '/PermissionResolver',
-  //   ],
-  // },
   mfSettings: {
     name: 'mfSettings',
     entry: `${MF_HOST}:3004/remoteEntry.js`,

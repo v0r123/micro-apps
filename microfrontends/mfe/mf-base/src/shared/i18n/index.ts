@@ -1,4 +1,4 @@
-import { createMfeI18n } from '@mdm/i18n-core';
+import { createMfeI18n } from '@mfe/i18n-core';
 
 import enSettings from './locales/en/base.json';
 

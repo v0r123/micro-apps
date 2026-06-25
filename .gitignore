@@ -3,3 +3,6 @@ dist/
 .mf/
 package-lock.json
 **/package-lock.json
+*.tsbuildinfo
+.history/
+.env
