@@ -1,0 +1,19 @@
+{
+    "ts-node": {
+        "require": [
+            "tsconfig-paths/register"
+        ]
+    },
+    "extends": "./tsconfig.dev.json",
+    "references": [
+        {
+            "path": "../packages/types"
+        },
+        {
+            "path": "../packages/rabbitmq"
+        },
+        {
+            "path": "../packages/saga"
+        }
+    ]
+}

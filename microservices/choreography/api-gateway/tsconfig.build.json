@@ -1,0 +1,28 @@
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "paths": {
+            "@ms/types": [
+                "../packages/types/dist"
+            ],
+            "@ms/types/*": [
+                "../packages/types/dist/*"
+            ],
+            "@ms/rabbitmq": [
+                "../packages/rabbitmq/dist"
+            ],
+            "@ms/rabbitmq/*": [
+                "../packages/rabbitmq/dist/*"
+            ],
+            "@ms/saga": [
+                "../packages/saga/dist"
+            ],
+            "@ms/saga/*": [
+                "../packages/saga/dist/*"
+            ]
+        }
+    },
+    "include": [
+        "src"
+    ]
+}

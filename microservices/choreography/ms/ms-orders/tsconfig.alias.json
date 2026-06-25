@@ -1,0 +1,31 @@
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "paths": {
+            "@ms/types": [
+                "./packages/types"
+            ],
+            "@ms/types/*": [
+                "./packages/types/*"
+            ],
+            "@ms/rabbitmq": [
+                "./packages/rabbitmq"
+            ],
+            "@ms/rabbitmq/*": [
+                "./packages/rabbitmq/*"
+            ],
+            "@ms/saga": [
+                "./packages/saga"
+            ],
+            "@ms/saga/*": [
+                "./packages/saga/*"
+            ],
+            "@ms/kafka": [
+                "./packages/kafka"
+            ],
+            "@ms/kafka/*": [
+                "./packages/kafka/*"
+            ]
+        }
+    }
+}
